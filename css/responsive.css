@@ -1,0 +1,90 @@
+/* =========================================================
+   RESPONSIVE – điện thoại (≤ 760px). Nạp sau cùng.
+   ========================================================= */
+@media (max-width: 760px) {
+  :root {
+    --gutter: 10px;
+  }
+
+  /* Header / footer */
+  .site-header { padding: 12px 12px 6px; }
+  .site-header h1 { font-size: 16px; line-height: 1.35; }
+  .site-header .meta { font-size: 12px; line-height: 1.5; }
+  .site-footer__markets { gap: 10px 20px; }
+
+  /* Toolbar */
+  .toolbar { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+  #q { order: -1; width: 100%; margin-left: 0; font-size: 16px; padding: 9px 10px; }
+  .toolbar .grp { flex-wrap: nowrap; }
+  .toolbar .grp:first-of-type { flex: none; }
+  .toolbar .grp + .grp {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toolbar .grp + .grp::-webkit-scrollbar { display: none; }
+  .toolbar .lbl { display: none; }
+  .tbtn, .bubtn { flex: none; white-space: nowrap; padding: 8px 10px; font-size: 12.5px; }
+
+  .notice { font-size: 12px; line-height: 1.55; }
+  #res { max-height: 40vh; }
+  #res .r { padding: 9px 4px; }
+
+  /* Board: xếp dọc các BU */
+  .board { display: flex; flex-direction: column; gap: 14px; padding: 10px 10px 48px; overflow-x: visible; }
+  .rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 0 10px;
+    border-right: 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .rail .step,
+  .rail .step:first-child { flex: 1 1 calc(50% - 6px); min-height: 0; padding: 6px 8px; font-size: 11px; display: block; }
+  .rail .step::after { display: none; }
+  .rail .step:last-child { font-size: 0; }
+  .rail .step:last-child > b { font-size: 12px; }
+  .rail .step:last-child > .lv { font-size: 9.5px; }
+  .rail .step:last-child b::after {
+    content: " – chạm vào mã để xem ảnh";
+    font-weight: normal;
+    color: var(--mute);
+    font-size: 11px;
+  }
+  .col { width: 100%; min-width: 0; scroll-margin-top: 120px; }
+  .buhead { padding: 12px; }
+  .buhead .bname { font-size: 15px; }
+  details.cate > summary { padding: 11px 9px; font-size: 14px; }
+  .cbody { padding: 0 9px 10px 10px; }
+  .brand.insub { margin-left: 6px; }
+  .chips { gap: 6px; }
+  .code { font-size: 13px; padding: 7px 9px; min-height: 34px; cursor: pointer; }
+
+  /* Preview thành bottom-sheet */
+  #pv {
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 14px 14px 0 0;
+    padding: 12px 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  #pv img { max-height: 58vh; }
+  #pv .x {
+    display: block;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    top: 6px;
+    right: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+  #pv .cap { font-size: 13px; padding-right: 40px; }
+}

@@ -1,0 +1,254 @@
+/* =========================================================
+   BOARD – sơ đồ BU › CATE › SUB › BRAND › Mã
+   ========================================================= */
+.board {
+  --cols: 5; /* số cột BU, được JS gán theo dữ liệu */
+  display: grid;
+  grid-template-columns: 132px repeat(var(--cols), minmax(250px, 1fr));
+  gap: 10px;
+  padding: 12px var(--gutter) 40px;
+  overflow-x: auto;
+  align-items: start;
+}
+.board-empty {
+  grid-column: 2 / -1;
+  padding: 24px 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+/* ---------- Cột chú thích các cấp ---------- */
+.rail {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 6px;
+  border-right: 1px dashed var(--line);
+}
+.rail .step {
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.3;
+  padding: 7px 6px 7px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  position: relative;
+}
+.rail .step:first-child {
+  min-height: 67px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.rail .step b {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  margin-top: 3px;
+}
+.rail .step:not(:last-child)::after {
+  content: "▼";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: #aab;
+}
+
+/* ---------- Nhãn cấp ---------- */
+.lv {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: #fff;
+  border-radius: 3px;
+  padding: 2px 5px;
+  margin-right: 6px;
+  vertical-align: 1px;
+  flex: none;
+}
+.lv-bu {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.rail .lv-bu {
+  background: var(--c, #555);
+  border: 0;
+}
+.lv-cate {
+  background: var(--cate);
+}
+.lv-sub {
+  background: var(--sub);
+}
+.lv-brand {
+  background: var(--brand);
+}
+.lv-code {
+  background: #9fb3c8;
+}
+
+/* ---------- Cột BU ---------- */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.buhead {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  color: #fff;
+  background: var(--c);
+  border-radius: 8px;
+  padding: 10px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+}
+.buhead .bname {
+  font-weight: bold;
+  font-size: 14px;
+}
+.buhead .bname small {
+  display: block;
+  font-weight: normal;
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+.buhead .bcount {
+  width: 100%;
+  font-size: 11.5px;
+  opacity: 0.95;
+  margin-top: 3px;
+}
+
+/* ---------- CATE ---------- */
+details.cate {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 6px;
+  background: #fff;
+}
+details.cate > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+details.cate > summary::-webkit-details-marker {
+  display: none;
+}
+details.cate > summary::after {
+  content: "▸";
+  margin-left: 6px;
+  color: var(--mute);
+  transition: transform 0.15s;
+}
+details.cate[open] > summary::after {
+  transform: rotate(90deg);
+}
+details.cate > summary .cn {
+  flex: 1;
+  min-width: 0;
+}
+details.cate em {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  color: var(--mute);
+}
+.cbody {
+  padding: 0 8px 8px 10px;
+  border-top: 1px dashed var(--line);
+}
+
+/* ---------- SUB-CATE & BRAND ---------- */
+.sub {
+  font-size: 12.5px;
+  font-weight: bold;
+  color: var(--sub);
+  margin: 9px 0 2px;
+  display: flex;
+  align-items: center;
+}
+.sub em {
+  margin-left: 6px;
+}
+.brand {
+  margin: 6px 0 4px;
+}
+.brand.insub {
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 2px solid #d6efec;
+}
+.bn {
+  font-size: 11.5px;
+  color: var(--brand);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+/* ---------- Mã sản phẩm ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.code {
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.2;
+  cursor: zoom-in;
+  background: #eef3f8;
+  color: var(--ink);
+  border: 1px solid #9fb3c8;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.code.page {
+  border-style: dashed;
+  background: #f7f8fa;
+}
+.code b {
+  font-weight: normal;
+  color: #8a94a3;
+  margin-left: 4px;
+  font-size: 10.5px;
+}
+.code:hover,
+.code:focus-visible {
+  background: #fff3bf;
+  border-color: #d9a400;
+  outline: none;
+}
+.code.hit {
+  background: #ffe066;
+  border-color: #d9a400;
+}
+.code.flash {
+  animation: flash 1.2s ease 2;
+}
+@keyframes flash {
+  50% {
+    box-shadow: 0 0 0 4px #ffb703;
+  }
+}

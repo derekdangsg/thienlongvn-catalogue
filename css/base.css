@@ -1,0 +1,37 @@
+/* =========================================================
+   BASE – biến màu, reset, mặc định toàn trang
+   ========================================================= */
+:root {
+  --ink: #1d2430;
+  --mute: #5b6676;
+  --line: #dde3ea;
+  --bg: #f5f7fa;
+  --cate: #34506e;
+  --sub: #0f8a7e;
+  --brand: #7b4bb7;
+  --gutter: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

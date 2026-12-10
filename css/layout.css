@@ -1,0 +1,197 @@
+/* =========================================================
+   LAYOUT – header, footer, toolbar, kết quả tìm kiếm, thông báo
+   ========================================================= */
+
+/* ---------- Header (js/components/site-header.js) ---------- */
+.site-header {
+  padding: 16px var(--gutter) 8px;
+}
+.site-header h1 {
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+.site-header .meta {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+.site-nav__label {
+  color: var(--mute);
+}
+.site-nav a {
+  color: var(--cate);
+  text-decoration: none;
+}
+.site-nav a:hover {
+  text-decoration: underline;
+}
+.site-nav a[aria-current="page"] {
+  font-weight: bold;
+  color: var(--ink);
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 10px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.toolbar .grp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.toolbar .lbl {
+  font-size: 12px;
+  color: var(--mute);
+  margin-right: 2px;
+}
+
+.tbtn {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid #b8c2cf;
+  background: #fff;
+  cursor: pointer;
+}
+.tbtn:hover {
+  background: var(--bg);
+}
+
+.bubtn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1.5px solid var(--c);
+  color: var(--c);
+  background: #fff;
+}
+.bubtn[aria-pressed="true"] {
+  background: var(--c);
+  color: #fff;
+}
+.bubtn .car,
+.buhead .car {
+  display: inline-block;
+  margin-right: 5px;
+  transition: transform 0.15s;
+}
+.bubtn[aria-pressed="true"] .car {
+  transform: rotate(90deg);
+}
+
+#q {
+  font: inherit;
+  font-size: 14px;
+  width: 300px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #9aa6b5;
+  border-radius: 6px;
+  margin-left: auto;
+}
+
+/* ---------- Kết quả tìm kiếm ---------- */
+#res {
+  margin: 8px var(--gutter) 0;
+  font-size: 13px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+#res:empty {
+  display: none;
+}
+#res .r {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px dotted #ccd;
+  padding: 5px 4px;
+  cursor: pointer;
+}
+#res .r:hover {
+  background: #fff7d1;
+}
+#res small {
+  color: var(--mute);
+}
+
+/* ---------- Thông báo (trang thị trường) ---------- */
+.notice {
+  margin: 10px var(--gutter) 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #333;
+}
+.notice p {
+  margin: 0;
+}
+.notice p + p {
+  margin-top: 4px;
+}
+.notice--warn {
+  background: #fff4e0;
+  color: #7a4a00;
+}
+
+/* ---------- Footer (js/components/site-footer.js) ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 16px var(--gutter) 24px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.site-footer__markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 12px;
+}
+.site-footer__region h2 {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.site-footer__region ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.site-footer a {
+  color: var(--cate);
+}
+.site-footer__note {
+  margin: 0;
+  line-height: 1.6;
+}

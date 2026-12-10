@@ -1,0 +1,83 @@
+/* =========================================================
+   PREVIEW – khung xem ảnh sản phẩm (js/features/preview.js)
+   ========================================================= */
+#pv {
+  position: fixed;
+  z-index: 50;
+  width: min(440px, 92vw);
+  background: #fff;
+  border: 1px solid #b8c2cf;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(20, 30, 50, 0.25);
+  padding: 8px;
+  display: none;
+}
+#pv.on {
+  display: block;
+}
+#pv img {
+  display: block;
+  width: 100%;
+  max-height: min(62vh, 560px);
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 6px;
+}
+#pv.no-img img {
+  display: none;
+}
+#pv .cap {
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 6px;
+  color: #333;
+}
+#pv .cap b {
+  font-size: 13.5px;
+}
+#pv .muted {
+  color: var(--mute);
+}
+#pv .note {
+  margin-top: 4px;
+  color: var(--brand);
+  font-weight: bold;
+}
+#pv .missing {
+  display: none;
+  margin-top: 4px;
+  color: #a35a00;
+}
+#pv.no-img .missing {
+  display: block;
+}
+#pv .kind {
+  display: inline-block;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #e8f4ea;
+  color: #1e7a37;
+  margin-left: 6px;
+}
+#pv .kind.page {
+  background: #fff1e0;
+  color: #a35a00;
+}
+#pv .x {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  background: #fff;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  display: none;
+}
+#pv.pinned .x {
+  display: block;
+}

@@ -1,7 +1,4 @@
-# THIÊN LONG GROUP - CATALOGUE 2026
-@DAI DUONG
-
-https://derekdangsg.github.io/thienlongvn-catalogue/
+# thienlongvn-catalogue
 
 Sơ đồ tra cứu sản phẩm **Catalogue 2026** (FlexOffice / Thiên Long), tổ chức theo cấp **BU › CATE › SUB-CATE › Thương hiệu › Mã sản phẩm**. Sales dùng để tìm nhanh một mã: mã đó nằm ở nhóm nào, trang mấy trong catalogue, hình sản phẩm ra sao.
 
@@ -45,16 +42,47 @@ Trang web chỉ là một file HTML. Không cần máy chủ, không cần cài 
 ## Cấu trúc repo
 
 ```
-thienlongvn-catalogue/
-├── index.html     # Toàn bộ trang: giao diện, dữ liệu và ảnh nhúng sẵn (~6,6 MB)
-└── README.md
+CATALOGUE-WEB/
+├── index.html                  # Trang chủ: toàn bộ catalogue (chỉ là khung, nội dung do JS render)
+├── css/
+│   ├── base.css                # Biến màu, reset
+│   ├── layout.css              # Header, footer, toolbar, kết quả tìm kiếm, thông báo
+│   ├── board.css               # Sơ đồ BU › CATE › SUB › BRAND › Mã
+│   ├── preview.css             # Khung xem ảnh
+│   └── responsive.css          # Điện thoại (nạp sau cùng)
+├── js/
+│   ├── core/utils.js           # Hàm dùng chung ($, escapeHtml, groupBy, url…)
+│   ├── data/
+│   │   ├── catalogue.js        # 465 mã – mỗi dòng 1 mã
+│   │   ├── business-units.js   # 5 BU: tên, màu, ẩn/hiện
+│   │   └── markets.js          # Khu vực & quốc gia
+│   ├── components/             # site-header.js, site-footer.js (dùng lại ở mọi trang)
+│   ├── features/               # board, collapse, preview, search, market-list, catalogue-view
+│   └── pages/                  # home.js (index), market.js (trang quốc gia)
+├── market/
+│   └── asean/
+│       ├── myanmar.html        # Trang quốc gia (khung mỏng, dùng chung CSS/JS)
+│       └── myanmar.md          # Danh sách mã bán chạy – sửa file này
+├── image/
+│   ├── products/<mã>.webp      # Ảnh cắt theo mã
+│   └── pages/page-<trang>.webp # Ảnh cả trang catalogue
+├── pdf/                        # Catalogue gốc
+└── _archive/index.legacy.html  # Bản 1 file cũ (ảnh nhúng base64), giữ để đối chiếu
 ```
 
-Ảnh sản phẩm được nhúng thẳng vào `index.html`, nên chỉ cần một file là trang chạy đủ, kể cả khi mở offline.
+Ảnh chỉ tải khi người dùng rê/chạm vào mã, nên trang mở nhanh hơn nhiều so với bản 1 file 6,6 MB.
+
+## Thị trường (sản phẩm bán chạy theo nước)
+
+- **Sửa danh sách:** mở `market/<khu-vực>/<nước>.md`, mỗi dòng `- MÃ` là một mã; ghi chú đặt sau `|`.
+  Mã không có trong catalogue sẽ được liệt kê cảnh báo trên trang.
+- **Thêm nước:** khai báo trong `js/data/markets.js`, copy một file `.html` có sẵn và đổi `data-market`, tạo file `.md` cùng tên.
+- **Thêm ảnh:** đặt ảnh vào `image/products/` và sửa trường `img` của mã trong `js/data/catalogue.js`.
 
 ## Cách dùng
 
-**Mở trên máy:** tải `index.html` về rồi mở bằng Chrome, Edge hoặc Safari.
+**Mở trên máy:** mở `index.html` bằng Chrome, Edge hoặc Safari (chạy được trực tiếp file://).
+Trang quốc gia cần đọc file `.md` nên phải mở qua web server: GitHub/Cloudflare Pages, hoặc extension **Live Server** trong VS Code.
 
 **Mở qua link:** xem phần Triển khai bên dưới.
 
@@ -78,7 +106,7 @@ Lưu ý: repo phải để **Public** mới dùng được GitHub Pages ở gói
 
 ## Cập nhật catalogue
 
-1. Thay `index.html` bằng bản mới. **Giữ nguyên tên file** `index.html`.
+1. Sửa dữ liệu trong `js/data/catalogue.js` (thứ tự dòng = thứ tự hiển thị) và ảnh trong `image/`.
 2. Commit và push lên `main`.
 3. GitHub Pages hoặc Cloudflare Pages tự cập nhật sau vài phút.
 
