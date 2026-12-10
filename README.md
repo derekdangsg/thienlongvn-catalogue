@@ -1,4 +1,5 @@
-# thienlongvn-catalogue
+# THIÊN LONG GROUP // CATALOGUE 2026 // 
+@DAI DUONG
 
 Sơ đồ tra cứu sản phẩm **Catalogue 2026** (FlexOffice / Thiên Long), tổ chức theo cấp **BU › CATE › SUB-CATE › Thương hiệu › Mã sản phẩm**. Sales dùng để tìm nhanh một mã: mã đó nằm ở nhóm nào, trang mấy trong catalogue, hình sản phẩm ra sao.
 
