@@ -46,11 +46,10 @@
   opacity: 0.85;
 }
 .site-nav__logo img {
-  /* Logo vuông có viền trắng sẵn → cần ~60px chữ "flexoffice" mới đọc rõ */
-  height: 60px;
+  /* Logo ngang (biểu tượng + chữ "flexoffice"), không viền → 34px là đủ rõ */
+  height: 34px;
   width: auto;
   display: block;
-  margin: -8px 0; /* bù phần viền trắng để thanh điều hướng không bị cao thêm */
 }
 .site-nav__logo-text {
   line-height: 1;
@@ -317,7 +316,7 @@
   gap: 28px;
 }
 .site-footer__brands img {
-  height: 44px;
+  height: 32px;
   width: auto;
   display: block;
 }
