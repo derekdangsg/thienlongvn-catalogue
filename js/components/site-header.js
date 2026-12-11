@@ -1,5 +1,5 @@
 /**
- * Header dùng chung: thanh điều hướng (Catalogue + dropdown thị trường + nút tải PDF) + tiêu đề trang.
+ * Header dùng chung: thanh điều hướng (Catalogue + dropdown thị trường + nút xem PDF) + tiêu đề trang.
  * Dùng: TL.SiteHeader.render(element, { title, metaHtml, activeCountryId })
  */
 (function (TL) {
@@ -7,9 +7,8 @@
 
   const { escapeHtml, url } = TL.utils;
 
-  /** File PDF catalogue gốc (tính từ thư mục gốc). Đổi file → chỉ sửa 2 dòng này. */
+  /** File PDF catalogue gốc (tính từ thư mục gốc), mở ở tab mới. Đổi file → chỉ sửa dòng này. */
   const PDF_PATH = "pdf/CATALOGUE 2026 (Single page).pdf";
-  const PDF_DOWNLOAD_NAME = "Catalogue-2026-ThienLong.pdf";
 
   function currentAttr(isCurrent) {
     return isCurrent ? ' aria-current="page"' : "";
@@ -52,8 +51,8 @@
       <nav class="site-nav" aria-label="Điều hướng chính">
         <a class="site-nav__home" href="${url("index.html")}"${currentAttr(!activeCountryId)}>Catalogue 2026</a>
         ${renderMarketMenu(activeCountryId)}
-        <a class="pdf-btn" href="${encodeURI(url(PDF_PATH))}" download="${PDF_DOWNLOAD_NAME}">
-          <span aria-hidden="true">⬇</span> Tải Catalogue (PDF)
+        <a class="pdf-btn" href="${encodeURI(url(PDF_PATH))}" target="_blank" rel="noopener">
+          <span aria-hidden="true">↗</span> Xem Catalogue (PDF)
         </a>
       </nav>`;
   }
