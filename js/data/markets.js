@@ -16,6 +16,7 @@ TL.MARKETS = [
       { id: "myanmar", name: "Myanmar" },
       { id: "laos", name: "Lào" },
       { id: "cambodia", name: "Campuchia" },
+      { id: "thailand", name: "Thái Lan" },
     ],
   },
 ];
