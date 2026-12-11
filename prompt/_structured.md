@@ -28,7 +28,7 @@ CATALOGUE-WEB/
 │   │   ├── business-units.js     # 5 BU: tên, tên Việt, màu, ẩn/hiện (TL.BUSINESS_UNITS)
 │   │   └── markets.js            # Khu vực & quốc gia (TL.MARKETS)
 │   ├── components/               # Thành phần dùng lại ở mọi trang
-│   │   ├── site-header.js        # Nav + H1 + dòng thống kê
+│   │   ├── site-header.js        # Nav (dropdown thị trường + nút tải PDF) + H1 + dòng thống kê
 │   │   └── site-footer.js        # Danh sách thị trường + ghi chú nguồn
 │   ├── features/                 # Từng tính năng, độc lập nhau
 │   │   ├── board.js              # Vẽ board từ dữ liệu (chỉ render, không xử lý sự kiện)
@@ -51,7 +51,7 @@ CATALOGUE-WEB/
 │   ├── products/<MÃ>.webp        # Ảnh cắt riêng theo mã (139 ảnh)
 │   └── pages/page-<TRANG>.webp   # Ảnh cả trang catalogue, theo số trang in (76 ảnh)
 │
-├── pdf/                          # Catalogue gốc (PDF)
+├── pdf/                          # Catalogue gốc (PDF) – nút "Tải Catalogue (PDF)" trên header trỏ vào đây
 ├── prompt/                       # Yêu cầu & quy tắc dự án (action.md, _rule.md)
 └── _archive/index.legacy.html    # Bản 1 file cũ (ảnh base64) – chỉ để đối chiếu, có thể xoá
 ```
@@ -178,7 +178,7 @@ Số cột board tự khớp số BU đang hiện (biến CSS `--cols`), không 
    - `<body data-root="../../" data-market="thailand">`
 3. Tạo `market/asean/thailand.md`.
 
-Header nav và footer **tự** có link mới – không sửa gì thêm.
+Dropdown "Thị trường" trên header (nhóm theo khu vực) và footer **tự** có link mới – không sửa gì thêm.
 
 **Thêm 1 khu vực** (ví dụ South Asia):
 
@@ -196,6 +196,10 @@ Header nav và footer **tự** có link mới – không sửa gì thêm.
 | Muốn | Sửa ở đâu |
 |------|-----------|
 | Thêm/bớt link trên thanh điều hướng | `js/components/site-header.js` → hàm `renderNav` |
+| Dropdown thị trường (nội dung, chữ "Chọn thị trường") | `js/components/site-header.js` → `renderMarketMenu` / `renderRegion`; danh sách nước lấy từ `markets.js` |
+| Đóng dropdown khi bấm ra ngoài / nhấn Esc | `js/components/site-header.js` → `bindMarketMenu` |
+| Đổi file PDF tải về / tên file khi tải | `js/components/site-header.js` → `PDF_PATH`, `PDF_DOWNLOAD_NAME` (file đặt trong `pdf/`) |
+| Giao diện dropdown, nút tải PDF | `css/layout.css` (mục "Dropdown thị trường", "Nút tải PDF"); điện thoại: `css/responsive.css` |
 | Tiêu đề H1 trang chủ | `js/pages/home.js` → `title` |
 | Tiêu đề H1 trang quốc gia | `js/pages/market.js` → `title` |
 | Nội dung ghi chú nguồn ở footer | `js/components/site-footer.js` → hàm `render` |
@@ -243,6 +247,8 @@ Header nav và footer **tự** có link mới – không sửa gì thêm.
 - `code` không được trùng nhau (khung ảnh và tìm kiếm dùng mã làm khoá).
 - Khi chèn nội dung từ dữ liệu vào HTML trong JS, luôn bọc qua `escapeHtml`.
 - Không sửa `_archive/index.legacy.html` – chỉ để đối chiếu.
+- Nút tải PDF dùng thuộc tính `download`: trên web server sẽ tải file về; mở bằng file:// một số trình duyệt
+  sẽ mở PDF trong tab thay vì tải – bình thường, không phải lỗi.
 
 ---
 
@@ -256,6 +262,7 @@ Header nav và footer **tự** có link mới – không sửa gì thêm.
 | Thêm/sửa/xoá mã sản phẩm | `js/data/catalogue.js` |
 | Thêm/đổi ảnh | `image/products/` (+ trường `img` nếu tên mới) |
 | Ẩn/hiện, đổi màu BU | `js/data/business-units.js` |
-| Đổi link điều hướng | `js/components/site-header.js` |
+| Đổi link điều hướng / dropdown thị trường | `js/components/site-header.js` |
+| Thay file PDF catalogue | Chép vào `pdf/` + sửa `PDF_PATH` trong `js/components/site-header.js` |
 | Đổi chân trang | `js/components/site-footer.js` |
 | Đổi màu sắc chung | `css/base.css` |
