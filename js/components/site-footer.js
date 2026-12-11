@@ -1,5 +1,5 @@
 /**
- * Footer dùng chung: logo thương hiệu (FlexOffice, Thiên Long) + người thực hiện.
+ * Footer dùng chung: logo thương hiệu (FlexOffice) + người thực hiện.
  * Dùng: TL.SiteFooter.render(element)
  */
 (function (TL) {
@@ -9,8 +9,7 @@
 
   /** Logo thương hiệu ở cuối trang. Thêm/bớt logo → sửa mảng này. */
   const BRANDS = [
-    { name: "FlexOffice", src: "image/brand/FlexOffical.png" },
-    { name: "Thiên Long", src: "image/brand/Logo_TLG.png" },
+    { name: "FlexOffice", src: "image/brand/FlexOFF_main.png" },
   ];
   /** Người thực hiện trang. */
   const AUTHOR = "DANG DAI DUONG";

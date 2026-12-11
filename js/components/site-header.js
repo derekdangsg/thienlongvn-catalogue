@@ -21,7 +21,7 @@
   };
 
   /** Logo FlexOffice ở góc trái header. Đổi logo → thay file này (PNG/SVG/WebP đều được, nhớ sửa đuôi). */
-  const LOGO_SRC = "image/brand/FlexOffical.png";
+  const LOGO_SRC = "image/brand/FlexOFF_main.png";
 
   function currentAttr(isCurrent) {
     return isCurrent ? ' aria-current="page"' : "";
@@ -64,7 +64,7 @@
       <nav class="site-nav" aria-label="Điều hướng chính">
         <a class="site-nav__home site-nav__logo" href="${url("index.html")}"${currentAttr(!activeCountryId)}
            title="FlexOffice – về trang chủ">
-          <img src="${url(LOGO_SRC)}" alt="FlexOffice" width="60" height="60"
+          <img src="${url(LOGO_SRC)}" alt="FlexOffice" width="624" height="143"
                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'site-nav__logo-text',textContent:'FlexOffice'}))">
         </a>
         ${renderMarketMenu(activeCountryId)}
