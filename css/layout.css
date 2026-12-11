@@ -116,10 +116,16 @@
   text-decoration: none;
 }
 
-/* Nút tải PDF */
-.site-nav .pdf-btn {
+/* Nút xem / tải PDF */
+.site-nav .pdf-actions {
   margin-left: auto;
+  display: flex;
+  flex-wrap: nowrap; /* nút Xem và Tải luôn nằm cạnh nhau */
+  gap: 6px;
+}
+.site-nav .pdf-btn {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 5px;
   padding: 6px 12px;
@@ -131,6 +137,15 @@
 .site-nav .pdf-btn:hover {
   opacity: 0.88;
   text-decoration: none;
+}
+.site-nav .pdf-btn--ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.site-nav .pdf-btn small {
+  font-weight: normal;
+  opacity: 0.75;
 }
 
 /* ---------- Toolbar ---------- */
