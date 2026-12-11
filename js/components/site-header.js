@@ -1,5 +1,5 @@
 /**
- * Header dùng chung: thanh điều hướng (Catalogue + dropdown thị trường + nút xem PDF) + tiêu đề trang.
+ * Header dùng chung: thanh điều hướng (Catalogue + dropdown thị trường + nút xem/tải PDF) + tiêu đề trang.
  * Dùng: TL.SiteHeader.render(element, { title, metaHtml, activeCountryId })
  */
 (function (TL) {
@@ -7,8 +7,18 @@
 
   const { escapeHtml, url } = TL.utils;
 
-  /** File PDF catalogue gốc (tính từ thư mục gốc), mở ở tab mới. Đổi file → chỉ sửa dòng này. */
-  const PDF_PATH = "pdf/CATALOGUE 2026 (Single page).pdf";
+  /**
+   * Catalogue PDF lưu trên Google Drive (file > 100 MB không đưa lên GitHub/Cloudflare được).
+   * Đổi file → chỉ thay ID: phần giữa "/file/d/" và "/view" trong link chia sẻ Drive.
+   * File trên Drive phải để chế độ "Bất kỳ ai có đường liên kết" thì người xem mới mở được.
+   */
+  const PDF_DRIVE_ID = "1yv-2VAnHjqjPGRV9dSrzcg8e7HobWzG3";
+  const PDF = {
+    view: `https://drive.google.com/file/d/${PDF_DRIVE_ID}/view`,
+    // File > 100 MB: link "uc?export=download" chỉ mở trang cảnh báo "không quét được virus".
+    // "confirm=t" bỏ qua trang đó → trình duyệt tải file về ngay.
+    download: `https://drive.usercontent.google.com/download?id=${PDF_DRIVE_ID}&export=download&confirm=t`,
+  };
 
   function currentAttr(isCurrent) {
     return isCurrent ? ' aria-current="page"' : "";
@@ -51,9 +61,16 @@
       <nav class="site-nav" aria-label="Điều hướng chính">
         <a class="site-nav__home" href="${url("index.html")}"${currentAttr(!activeCountryId)}>Catalogue 2026</a>
         ${renderMarketMenu(activeCountryId)}
-        <a class="pdf-btn" href="${encodeURI(url(PDF_PATH))}" target="_blank" rel="noopener">
-          <span aria-hidden="true">↗</span> Xem Catalogue (PDF)
-        </a>
+        <div class="pdf-actions">
+          <a class="pdf-btn" href="${PDF.view}" target="_blank" rel="noopener"
+             title="Mở catalogue trên Google Drive">
+            <span aria-hidden="true">↗</span> Xem Catalogue (PDF)
+          </a>
+          <a class="pdf-btn pdf-btn--ghost" href="${PDF.download}" rel="noopener" download
+             title="Tải file PDF catalogue về máy">
+            <span aria-hidden="true">↓</span> Tải PDF
+          </a>
+        </div>
       </nav>`;
   }
 
